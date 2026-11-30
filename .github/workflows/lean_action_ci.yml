@@ -48,7 +48,7 @@ jobs:
           [ -z "$missing$stale" ]
 
   docs:
-    name: Build and deploy the documentation
+    name: Build the documentation
     needs: build
     # Only `master` is allowed to deploy to GitHub Pages (see the branch policy of the
     # `github-pages` environment), so there is no point in spending an hour generating the
@@ -57,16 +57,9 @@ jobs:
     # Pinned instead of `ubuntu-latest`: since that label started moving to Ubuntu 26.04 (rollout
     # from 2026-10-19), every run of this job on the new image has died with "resource exhausted
     # (error code: 12, not enough memory)" the moment `coreDocs` finished and Lake spawned the
-    # `srcUri.github` `git` jobs, while the identical build was green on 24.04. The other two jobs
+    # `srcUri.github` `git` jobs, while the identical build was green on 24.04. The other jobs
     # are unaffected. Re-test on the newer image before 24.04 is retired.
     runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-      pages: write # deploy to GitHub Pages
-      id-token: write # let Pages verify that the deployment comes from this workflow
-    environment:
-      name: github-pages
-      url: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
     steps:
       - uses: actions/checkout@v5
       # Builds the library with the mathlib cache, and leaves `lake` at `~/.elan/bin/lake`.
@@ -77,7 +70,7 @@ jobs:
       # and deployed together, since a repository has a single GitHub Pages site.
 
       - name: Cache the Verso build
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             verso/.lake/packages
@@ -94,7 +87,7 @@ jobs:
       - name: Cache the API documentation of the dependencies
         # Generating the documentation of mathlib takes well over an hour; it only changes when
         # the dependencies do.
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: docbuild/.lake/build
           key: docgen-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}
@@ -127,7 +120,55 @@ jobs:
           mkdir -p site
           cp -r verso/_out/html-multi/. site/
           cp -r docbuild/.lake/build/doc site/docs
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
-      - uses: actions/deploy-pages@v4
+
+  deploy:
+    # Kept separate from `docs` for three reasons:
+    # 1. Running `deploy-pages` right after `upload-pages-artifact` in the same job hits an
+    #    eventual-consistency race in the Actions artifact listing (`actions/deploy-pages#451`).
+    # 2. A transient deployment failure no longer aborts `docs` before its `actions/cache` post-job
+    #    steps save the 35-minute documentation build.
+    # 3. Re-running a failed deployment does not re-upload `github-pages`, which would otherwise
+    #    make `deploy-pages` fail with "Multiple artifacts named github-pages".
+    name: Deploy the documentation
+    needs: docs
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write # deploy to GitHub Pages
+      id-token: write # let Pages verify that the deployment comes from this workflow
+    environment:
+      name: github-pages
+      url: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+    steps:
+      # Work around `actions/deploy-pages#451`: the artifact listing queried by `deploy-pages` can
+      # lag behind upload by up to ~1 minute even across jobs. Remove the retries once
+      # `actions/deploy-pages#455` is released.
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Wait before retrying deploy (5s)
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 5
+      - name: Deploy to GitHub Pages (retry 1)
+        id: deployment_retry_1
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Wait before retrying deploy (20s)
+        if: steps.deployment_retry_1.outcome == 'failure'
+        run: sleep 20
+      - name: Deploy to GitHub Pages (retry 2)
+        id: deployment_retry_2
+        if: steps.deployment_retry_1.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Wait before retrying deploy (60s)
+        if: steps.deployment_retry_2.outcome == 'failure'
+        run: sleep 60
+      - name: Deploy to GitHub Pages (retry 3)
+        if: steps.deployment_retry_2.outcome == 'failure'
+        uses: actions/deploy-pages@v5
