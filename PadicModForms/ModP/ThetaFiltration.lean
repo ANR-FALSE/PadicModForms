@@ -132,7 +132,7 @@ public theorem exists_isWeightedHomogeneous_iterate_Θ_E₂ModP (hp : 5 ≤ p) (
     obtain ⟨H, hH, hHG⟩ := exists_isWeightedHomogeneous_Θ_evalE₄E₆ModP hp hG
     exact ⟨H, by grind, by rw [hHG, hGE, Function.iterate_succ_apply']⟩
 
-/-- The filtration of `E₂ = Ẽ_{p+1}` is exactly `p + 1`: its representative
+/-- The filtration of `E₂ModP` is exactly `p + 1`: its representative
 `δModP (hasseInvPoly hp)` is relatively prime to the Hasse invariant, hence reduced. -/
 theorem modPFiltration_E₂ModP (hp : 5 ≤ p) : modPFiltration p (E₂ModP (p := p)) = p + 1 := by
   rw [← evalE₄E₆ModP_δModP_hasseInvPoly hp]

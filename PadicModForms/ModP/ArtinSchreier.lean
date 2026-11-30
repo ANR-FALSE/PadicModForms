@@ -8,7 +8,6 @@ module
 
 public import PadicModForms.ForMathlib.SigmaSeries
 public import PadicModForms.ModP.WeightZero
-public import PadicModForms.ModP.Filtration
 public import PadicModForms.ModP.Ramanujan
 import PadicModForms.ModP.Congruences
 import PadicModForms.ModP.ThetaFiltration

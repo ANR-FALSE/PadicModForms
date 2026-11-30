@@ -8,12 +8,7 @@ module
 
 public import PadicModForms.ForMathlib.IntLocalization
 public import PadicModForms.Rational.Basic
-public import PadicModForms.ForMathlib.PowerSeries
-import Mathlib.Analysis.SpecialFunctions.Bernstein
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Data.Nat.Choose.Multinomial
-import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
-import Mathlib.Tactic.NormNum.Parity
+import PadicModForms.ForMathlib.PowerSeries
 
 /-!
 # Modular forms over the localization of `ℤ` at `p`
@@ -111,7 +106,7 @@ public theorem _root_.pLocalIntModularForms_eq_bot (h : rationalModularForms k =
   refine (Submodule.eq_bot_iff _).2 fun f hf ↦ ?_
   obtain ⟨F, hF⟩ := hf
   refine map_injective _ pLocalInt.algebraMap_injective ?_
-  rw [hF, rationalQExpansion_apply, (Submodule.eq_bot_iff _).1 h F F.2, map_zero]
+  rw [hF, rationalQExpansion_apply, (Submodule.eq_bot_iff _).1 h F F.property, map_zero]
 
 end PowerSeries
 
@@ -142,15 +137,15 @@ public theorem pLocalIntQExpansionAlgHom_of {k : ℤ} (f : pLocalIntModularForms
 noncomputable def pLocalIntModularFormToRatAddHom (k : ℤ) :
     pLocalIntModularForms p k →+ rationalModularForms k where
   toFun f := ⟨(f : (pLocalInt p)⟦X⟧).map (algebraMap _ ℚ), by
-    obtain ⟨F, hF⟩ := f.2
+    obtain ⟨F, hF⟩ := f.property
     rw [hF, rationalQExpansion_apply]
-    exact F.2⟩
+    exact F.property⟩
   map_zero' := Subtype.ext (by simp)
   map_add' _ _ := Subtype.ext (by simp)
 
 theorem pLocalIntModularFormToRatAddHom_injective (k : ℤ) :
     Function.Injective (pLocalIntModularFormToRatAddHom (p := p) k) := fun _ _ h ↦
-  Subtype.ext <| map_injective _ pLocalInt.algebraMap_injective congr(($h).1)
+  Subtype.ext <| map_injective _ pLocalInt.algebraMap_injective congr(($h).val)
 
 theorem rationalQExpansionAlgHom_map_pLocalInt (F : ⨁ i, pLocalIntModularForms p i) :
     rationalQExpansionAlgHom (DirectSum.map pLocalIntModularFormToRatAddHom F) =

@@ -221,7 +221,7 @@ public theorem mem_modPWeightZeroForms_of_isIntegral (hp : 5 ≤ p) {f u w : (ZM
   obtain ⟨P, hP, hPf⟩ := hint
   obtain ⟨d, hd⟩ : ∃ d, P.natDegree = d := ⟨_, rfl⟩
   choose N C hN hC hCP using fun i ↦
-    exists_isWeightedHomogeneous_of_mem_modPWeightZeroForms hp (P.coeff i).2
+    exists_isWeightedHomogeneous_of_mem_modPWeightZeroForms hp (P.coeff i).property
   obtain ⟨b, W, hb, hW, hWw⟩ := exists_isWeightedHomogeneous_of_mem_modPWeightZeroForms hp hw
   obtain ⟨a₀, U₀, ha₀, hU₀, hU₀u⟩ := exists_isWeightedHomogeneous_of_mem_modPWeightZeroForms hp hu
   have hp1 : 1 ≤ p - 1 := by lia

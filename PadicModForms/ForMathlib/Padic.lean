@@ -6,7 +6,6 @@ Authors: Riccardo Brasca
 
 module
 
-public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import PadicModForms.ForMathlib.IntLocalization
 public import Mathlib.Order.WithBotTop
 import Mathlib.NumberTheory.Padics.WithVal
@@ -30,7 +29,7 @@ theorem intCast_le_addValuation_iff_norm_le_pow (k : ℤ) (x : ℚ_[p]) :
   by_cases hx : x = 0
   · simp [hx, Padic.addValuation, zpow_nonneg (p.cast_nonneg : (0 : ℝ) ≤ p)]
   · rw [Padic.addValuation.apply hx, Padic.norm_eq_zpow_neg_valuation hx, zpow_le_zpow_iff_right₀
-      (mod_cast hp.1.one_lt), WithBotTop.coe, Function.comp_apply, WithBot.coe_le_coe,
+      (mod_cast hp.out.one_lt), WithBotTop.coe, Function.comp_apply, WithBot.coe_le_coe,
       WithTop.coe_le_coe]
     lia
 
@@ -62,7 +61,7 @@ variable (x : pLocalInt p)
 -- should go to Mathlib.NumberTheory.Padics.HeightOneSpectrum
 /-- A `p`-integral rational has `p`-adic norm at most `1`. -/
 theorem norm_coe_le_one : ‖(x : ℚ_[p])‖ ≤ 1 :=
-  Padic.norm_rat_le_one ((mem_pLocalInt_iff p).1 x.2)
+  Padic.norm_rat_le_one ((mem_pLocalInt_iff p).1 x.property)
 
 variable {x}
 
@@ -73,7 +72,7 @@ theorem norm_coe_eq_one (hx : pLocalInt.toZMod x ≠ 0) : ‖(x : ℚ_[p])‖ = 
   have hx0 : (x : ℚ_[p]) ≠ 0 := by
     simpa using fun h0 ↦ hx ((Subtype.ext h0 : x = 0) ▸ map_zero _)
   have hinv : ‖((x : ℚ_[p]))⁻¹‖ ≤ 1 := by
-    simpa using norm_coe_le_one ⟨x⁻¹, inv_mem_pLocalInt x.2 (by grind)⟩
+    simpa using norm_coe_le_one ⟨x⁻¹, inv_mem_pLocalInt x.property (by grind)⟩
   have hone : ‖(x : ℚ_[p])‖ * ‖((x : ℚ_[p]))⁻¹‖ = 1 := by
     rw [← norm_mul, mul_inv_cancel₀ hx0, norm_one]
   nlinarith [norm_nonneg (x : ℚ_[p]), norm_coe_le_one x]

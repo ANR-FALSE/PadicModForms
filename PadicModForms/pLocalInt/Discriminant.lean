@@ -54,9 +54,8 @@ public theorem isUnit_1728 (hp : 5 ≤ p) : IsUnit (1728 : pLocalInt p) :=
   pLocalInt.isUnit_ofNat 1728 (not_dvd_1728 hp)
 
 /-- The inverse of `1728`, as an element of `ℚ`. -/
-@[simp]
-public theorem coe_isUnit_1728_unit_inv (hp : 5 ≤ p) : (isUnit_1728 hp).unit⁻¹ = (1728 : ℚ)⁻¹ :=
-  (inv_eq_of_mul_eq_one_right (congrArg (pLocalInt p).subtype (isUnit_1728 hp).mul_val_inv)).symm
+public theorem coe_isUnit_1728_unit_inv (hp : 5 ≤ p) : (isUnit_1728 hp).unit⁻¹ = (1728 : ℚ)⁻¹ := by
+  simp
 
 /-! ### The discriminant as an integral power series -/
 
@@ -171,7 +170,7 @@ public theorem divDiscriminant_int_isPLocalIntModularForm (hp : 5 ≤ p) {k : �
 
 theorem eq_zero_of_rationalModularForms_eq_bot {k : ℤ} (f : pLocalIntModularForms p k)
     (h : rationalModularForms k = ⊥) : f = 0 :=
-  Subtype.ext <| (Submodule.eq_bot_iff _).1 (pLocalIntModularForms_eq_bot h) _ f.2
+  Subtype.ext <| (Submodule.eq_bot_iff _).1 (pLocalIntModularForms_eq_bot h) _ f.property
 
 /-- Every even natural number other than `2` is of the form `4a + 6b`. -/
 theorem exists_E₄E₆_monomial_weight {n : ℕ} (hnEven : Even n) (hnTwo : n ≠ 2) :
@@ -202,7 +201,7 @@ theorem exists_evalE₄E₆IntSeries_eq (hp : 5 ≤ p) :
   let c := coeff 0 (f : (pLocalInt p)⟦X⟧)
   let f₀ : (pLocalInt p)⟦X⟧ := (f : (pLocalInt p)⟦X⟧) - c • (E₄_int ^ a * E₆_int ^ b)
   have hf₀mem : f₀ ∈ pLocalIntModularForms p n :=
-    sub_mem f.2 (Submodule.smul_mem _ _ (E₄_int_pow_mul_E₆_int_pow_mem hab))
+    sub_mem f.property (Submodule.smul_mem _ _ (E₄_int_pow_mul_E₆_int_pow_mem hab))
   have hf₀ : coeff 0 f₀ = 0 := by simp [f₀, c]
   have hgmem := divDiscriminant_int_isPLocalIntModularForm hp hf₀mem hf₀
   by_cases hnTwelve : 12 ≤ n

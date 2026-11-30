@@ -6,20 +6,15 @@ Authors: Riccardo Brasca
 
 module
 
+public import Mathlib.Order.WithBotTop
+public import Mathlib.Topology.Order.WithTop
 public import PadicModForms.ForMathlib.IntLocalization
 public import PadicModForms.ForMathlib.PowerSeriesTopology
 public import PadicModForms.PAdic.Defs
 import Mathlib.Analysis.Normed.Group.Ultra
-import PadicModForms.ForMathlib.SpecificLimits
-public import Mathlib.Order.WithBotTop
-public import Mathlib.Topology.Order.WithTop
-public import PadicModForms.Rational.Eisenstein
-import Mathlib.Analysis.SpecialFunctions.Bernstein
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
-import Mathlib.Tactic.NormNum.Parity
 import PadicModForms.ForMathlib.EInt
 import PadicModForms.ForMathlib.Padic
+import PadicModForms.Rational.Eisenstein
 import PadicModForms.Rational.Graded
 
 /-!
@@ -72,14 +67,15 @@ public theorem tendsto_iff_v_sub_tendsto_nhds_top {F : ℕ → ℚ_[p]⟦X⟧} :
   rw [WithUniformConvergence.tendsto_iff_tendstoUniformly,
     Metric.tendstoUniformly_iff, tendsto_eint_nhds_top_iff]
   refine ⟨fun h k ↦ ?_, fun h ε hε ↦ ?_⟩
-  · have hp : (0 : ℝ) < p := mod_cast hp.1.pos
+  · have hp : (0 : ℝ) < p := mod_cast hp.out.pos
     filter_upwards [h _ (zpow_pos hp (-k))] with i hi
     exact le_v_iff.2 fun n ↦ (intCast_le_addValuation_iff_norm_le_pow k _).2
       (le_of_lt (by simpa [dist_eq_norm'] using hi n))
-  · obtain ⟨k, hk⟩ := exists_zpow_neg_lt (b := (p : ℝ)) (mod_cast hp.1.one_lt) hε
-    filter_upwards [h k] with i hi n
+  · obtain ⟨k, hk, _⟩ := exists_mem_Ioc_zpow hε (mod_cast hp.out.one_lt : (1 : ℝ) < p)
+    filter_upwards [h (-k)] with i hi n
     rw [dist_eq_norm', ← map_sub]
-    exact ((intCast_le_addValuation_iff_norm_le_pow k _).1 (le_v_iff.1 hi n)).trans_lt hk
+    exact ((intCast_le_addValuation_iff_norm_le_pow (-k) _).1 (le_v_iff.1 hi n)).trans_lt
+      (by simpa using hk)
 
 theorem v_nonneg_iff : 0 ≤ v f ↔ ∃ g : ℤ_[p]⟦X⟧, g.map (algebraMap _ _) = f := by
   refine ⟨fun hf ↦ ?_, ?_⟩
@@ -87,7 +83,7 @@ theorem v_nonneg_iff : 0 ≤ v f ↔ ∃ g : ℤ_[p]⟦X⟧, g.map (algebraMap _
     exact ⟨.mk a, ext fun n ↦ by rw [coeff_map, coeff_mk, PadicInt.algebraMap_apply]⟩
   · rintro ⟨g, rfl⟩
     exact le_v_iff.2 fun n ↦ (zero_le_addValuation_iff_norm_le_one _).2
-      (by simpa using (coeff n g).2)
+      (by simpa using (coeff n g).property)
 
 theorem v_ne_bot_iff : v f ≠ ⊥ ↔ ∃ m : ℤ, ∀ n, m ≤ coeffPadicValuation n f :=
   eint_ne_bot_iff.trans (exists_congr fun _ ↦ le_v_iff)
@@ -111,7 +107,7 @@ theorem v_C_ne_bot (c : ℚ_[p]) : v (C c) ≠ ⊥ := by
 public theorem v_ne_bot_add {f g : ℚ_[p]⟦X⟧} (hf : v f ≠ ⊥) (hg : v g ≠ ⊥) : v (f + g) ≠ ⊥ := by
   obtain ⟨m, hm⟩ := v_ne_bot_iff_norm.1 hf
   obtain ⟨m', hm'⟩ := v_ne_bot_iff_norm.1 hg
-  have hp1 : (1 : ℝ) ≤ p := mod_cast hp.1.one_lt.le
+  have hp1 : (1 : ℝ) ≤ p := mod_cast hp.out.one_lt.le
   refine v_ne_bot_iff_norm.2 ⟨min m m', fun n ↦ (IsUltrametricDist.norm_add_le_max _ _).trans
     (max_le ((hm n).trans ?_) ((hm' n).trans ?_))⟩ <;>
   exact (zpow_le_zpow_right₀ hp1 (by lia))
@@ -121,7 +117,7 @@ theorem v_ne_bot_mul_of_nonneg {f g : ℚ_[p]⟦X⟧} (hf : v f ≠ ⊥) (hg : 0
   obtain ⟨m, hm⟩ := v_ne_bot_iff_norm.1 hf
   have hg' (n : ℕ) : ‖coeff n g‖ ≤ 1 := (zero_le_addValuation_iff_norm_le_one _).1 (le_v_iff.1 hg n)
   have hppos : (0 : ℝ) < (p : ℝ) ^ (-m) := by
-    have : (0 : ℝ) < p := mod_cast hp.1.pos
+    have : (0 : ℝ) < p := mod_cast hp.out.pos
     positivity
   refine v_ne_bot_iff_norm.2 ⟨m, fun n ↦ ?_⟩
   rw [coeff_mul]
@@ -188,7 +184,7 @@ public theorem v_nonneg_iff_rat :
     exact ⟨.mk fun n ↦ ⟨coeff n f, hcoeff n⟩, ext fun n ↦ by simp⟩
   · rintro ⟨g, rfl⟩
     exact le_v_iff.2 fun n ↦ (zero_le_addValuation_ratCast_iff _ _).2 <|
-      (mem_pLocalInt_iff _).1 (coeff n g).2
+      (mem_pLocalInt_iff _).1 (coeff n g).property
 
 theorem intCast_mem_pLocalInt (m : ℤ) : (m : ℚ) ∈ pLocalInt p := by
   simp
@@ -273,7 +269,7 @@ theorem exists_zpow_smul_v_eq_zero (hf : f ≠ 0) (hbot : v (f.map (algebraMap �
     exact hf (ext fun n ↦ by simpa using (hc n))
   obtain ⟨m, hm⟩ := exists_intCast_eq hbot
     (v_ne_top_of_coeff_ne_zero (n := n) (by simpa using hn))
-  have hc : ((p : ℚ_[p]) ^ (-m)) ≠ 0 := zpow_ne_zero _ (Nat.cast_ne_zero.2 hp.1.ne_zero)
+  have hc : ((p : ℚ_[p]) ^ (-m)) ≠ 0 := zpow_ne_zero _ (Nat.cast_ne_zero.2 hp.out.ne_zero)
   refine ⟨-m, ?_⟩
   rw [show ((p : ℚ) ^ (-m) • f).map (algebraMap ℚ ℚ_[p])
       = C ((p : ℚ_[p]) ^ (-m)) * f.map (algebraMap ℚ ℚ_[p]) by simp [smul_eq_C_mul]]

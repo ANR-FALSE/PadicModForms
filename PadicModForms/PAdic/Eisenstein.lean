@@ -7,12 +7,6 @@ Authors: Riccardo Brasca
 module
 
 public import PadicModForms.Rational.Eisenstein
-public import PadicModForms.PAdic.Defs
-import Mathlib.Algebra.Order.Ring.Star
-import Mathlib.Analysis.SpecialFunctions.Bernstein
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
-import Mathlib.Tactic.NormNum.Parity
 import PadicModForms.PAdic.Basic
 
 /-!
@@ -43,7 +37,7 @@ public abbrev E₆PAdic : ℚ_[p]⟦X⟧ := (rationalQExpansion E₆Rat).map (al
 
 variable (n : ℕ)
 
-@[simp]
+@[simp↓]
 public theorem coeff_E₂PAdic :
     coeff n E₂PAdic = if n = 0 then 1 else (-24 : ℚ_[p]) * σ 1 n := by
   by_cases hn : n = 0 <;> simp [hn]

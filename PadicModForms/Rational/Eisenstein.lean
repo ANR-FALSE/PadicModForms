@@ -42,7 +42,7 @@ coefficient of `q` is one. -/
 public def G_rat := mk fun n ↦ if n = 0 then -(bernoulli k / (2 * k)) else σ (k - 1) n
 
 @[simp]
-theorem coeff_ERatAux : coeff n (ERatAux k) =
+public theorem coeff_ERatAux : coeff n (ERatAux k) =
     if n = 0 then 1 else -(2 * k / bernoulli k) * σ (k - 1) n :=
   coeff_mk ..
 
@@ -54,7 +54,8 @@ public theorem coeff_E₂Rat : coeff n E₂Rat = if n = 0 then 1 else (-24 : ℚ
     norm_num
 
 @[simp]
-theorem coeff_G_rat : coeff n (G_rat k) = if n = 0 then -(bernoulli k / (2 * k)) else σ (k - 1) n :=
+public theorem coeff_G_rat :
+    coeff n (G_rat k) = if n = 0 then -(bernoulli k / (2 * k)) else σ (k - 1) n :=
   coeff_mk ..
 
 variable {k}
@@ -122,10 +123,8 @@ public def ERat : rationalModularForms k := ⟨ERatAux k, ERatAux_isModularForm 
 /-- The rational `q`-expansion of `Gₖ`, regarded as a rational modular form of weight `k`. -/
 public def GRat : rationalModularForms k := ⟨G_rat k, G_rat_isModularForm hk hk2⟩
 
-@[simp]
 theorem coe_ERat : (ERat hk hk2 : ℚ⟦X⟧) = ERatAux k := rfl
 
-@[simp]
 theorem coe_GRat : (GRat hk hk2 : ℚ⟦X⟧) = G_rat k := rfl
 
 @[simp]
@@ -140,7 +139,7 @@ public theorem coeff_GRat : coeff n (GRat hk hk2 : ℚ⟦X⟧) =
 
 public theorem ERat_map_complex :
     (ERat hk hk2 : ℚ⟦X⟧).map (algebraMap ℚ ℂ) = qExpansion 1 (E hk) := by
-  simpa using (qExpansion_E_eq_ERatAux_map hk hk2).symm
+  simpa [coe_ERat] using (qExpansion_E_eq_ERatAux_map hk hk2).symm
 
 /-! ### `E₄` and `E₆` -/
 
@@ -151,7 +150,7 @@ public abbrev E₄Rat : rationalModularForms 4 := ERat (by norm_num) ⟨2, rfl�
 public abbrev E₆Rat : rationalModularForms 6 := ERat (by norm_num) ⟨3, rfl⟩
 
 @[simp]
-theorem rationalModularFormToComplex_ERat :
+public theorem rationalModularFormToComplex_ERat :
     rationalModularFormToComplex (ERat hk hk2) = E hk := by
   rw [← qExpansion_inj one_pos one_mem_strictPeriods_SL, qExpansion_rationalModularFormToComplex,
     ERat_map_complex]

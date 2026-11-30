@@ -8,7 +8,6 @@ module
 
 public import PadicModForms.Rational.Eisenstein
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Defs
-import Mathlib.CategoryTheory.Category.Init
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Summable
 import PadicModForms.ForMathlib.E2
 

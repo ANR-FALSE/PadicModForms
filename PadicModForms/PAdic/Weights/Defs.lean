@@ -10,12 +10,6 @@ public import Mathlib.Topology.Algebra.Group.CompactOpen
 public import PadicModForms.PAdic.Defs
 import PadicModForms.PAdic.Weights.Presentation
 import PadicModForms.PAdic.Weights.Topology
-import Mathlib.Analysis.SpecialFunctions.Bernstein
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.CategoryTheory.Category.Init
-import Mathlib.Data.Nat.Choose.Multinomial
-import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
-import Mathlib.Tactic.NormNum.Parity
 
 /-!
 # Weights of p-adic modular forms
@@ -54,22 +48,23 @@ open Classical in
 /-- The p-adic weight of a p-adic modular form, for `p ≥ 5`. -/
 @[expose] public noncomputable def w (f : PAdicModularForms p) : X_[p] :=
   if hf0 : f = 0 then ι 0
-  else (w_tendsto (PAdicModularForms.val_eq_zero_iff.not.2 hf0) (choice f.2)).choose
+  else (w_tendsto (PAdicModularForms.val_eq_zero_iff.not.2 hf0) (choice f.property)).choose
 
 open Classical in
 theorem w_def (f : PAdicModularForms p) :
     w f = if hf0 : f = 0 then ι 0
-      else (w_tendsto (PAdicModularForms.val_eq_zero_iff.not.2 hf0) (choice f.2)).choose := rfl
+      else (w_tendsto (PAdicModularForms.val_eq_zero_iff.not.2 hf0)
+        (choice f.property)).choose := rfl
 
 /-- The classical weights of the presentation chosen to define `w` converge to `w`. -/
 theorem tendsto_ι_w {f : PAdicModularForms p} (hf0 : f ≠ 0) :
-    Tendsto (fun i ↦ ι ((Classical.choice f.2).w i)) atTop (𝓝 (w f)) := by
+    Tendsto (fun i ↦ ι ((Classical.choice f.property).w i)) atTop (𝓝 (w f)) := by
   simpa [w_def, hf0] using (w_tendsto (PAdicModularForms.val_eq_zero_iff.not.2 hf0)
-    (Classical.choice f.2)).choose_spec
+    (Classical.choice f.property)).choose_spec
 
 /-- The weight of a nonzero `p`-adic modular form is the limit of the classical weights of any
 of its presentations. -/
 public theorem w_eq_of_tendsto {f : PAdicModularForms p} (hf0 : f ≠ 0)
-    (S : pAdicModularFormStruct f.1) {x : X_[p]} (hx : Tendsto (fun i ↦ ι (S.w i)) atTop (𝓝 x)) :
+    (S : pAdicModularFormStruct f.val) {x : X_[p]} (hx : Tendsto (fun i ↦ ι (S.w i)) atTop (𝓝 x)) :
     w f = x :=
   limit_unique (PAdicModularForms.val_eq_zero_iff.not.2 hf0) _ S (tendsto_ι_w hf0) hx

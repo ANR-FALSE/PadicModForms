@@ -6,6 +6,7 @@ Authors: Riccardo Brasca
 
 module
 
+public import PadicModForms.ModP.Basic
 public import PadicModForms.ModP.Eisenstein
 public import PadicModForms.pLocalInt.Graded
 import PadicModForms.ForMathlib.MvPolynomial
@@ -94,8 +95,9 @@ private theorem eq_zero_of_evalE₄E₆ModP_eq_zero (hp : 5 ≤ p) {F : MvPolyno
 This is the mod-`p` analogue of `evalE₄E₆Int_injective`. -/
 public theorem evalE₄E₆ModPAtWeight_injective (hp : 5 ≤ p) :
     Function.Injective (evalE₄E₆ModPAtWeight (p := p) n) := fun P Q hPQ ↦
-  Subtype.ext <| sub_eq_zero.mp <| eq_zero_of_evalE₄E₆ModP_eq_zero hp (sub_mem P.2 Q.2)
-  (by rw [map_sub, ← evalE₄E₆ModPAtWeight_apply, ← evalE₄E₆ModPAtWeight_apply, hPQ, sub_self])
+  Subtype.ext <| sub_eq_zero.mp <| eq_zero_of_evalE₄E₆ModP_eq_zero hp (sub_mem P.property
+    Q.property)
+    (by rw [map_sub, ← evalE₄E₆ModPAtWeight_apply, ← evalE₄E₆ModPAtWeight_apply, hPQ, sub_self])
 
 theorem evalE₄E₆ModPAtWeight_inj (hp : 5 ≤ p) {P Q : E₄E₆WeightedHomogeneous n (ZMod p)} :
     evalE₄E₆ModPAtWeight n P = evalE₄E₆ModPAtWeight n Q ↔ P = Q :=
@@ -118,7 +120,7 @@ public theorem exists_isWeightedHomogeneous_of_mem_modPModularForms (hp : 5 ≤ 
   obtain ⟨g, F, hgF, hgf⟩ := hf
   obtain ⟨G, hG⟩ := evalE₄E₆IntAtWeight_surjective hp (k := n) ⟨g, F, hgF⟩
   refine ⟨(G : MvPolynomial (Fin 2) (pLocalInt p)).map pLocalInt.toZMod,
-    fun d hd ↦ G.2 fun h ↦ hd (by simp [MvPolynomial.coeff_map, h]), ?_⟩
+    fun d hd ↦ G.property fun h ↦ hd (by simp [MvPolynomial.coeff_map, h]), ?_⟩
   rw [evalE₄E₆ModP_map, ← hgf, ← coe_evalE₄E₆IntAtWeight, hG]
 
 /-! ### The grading modulo `p - 1` -/

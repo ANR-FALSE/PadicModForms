@@ -7,16 +7,9 @@ Authors: Riccardo Brasca
 module
 
 public import Mathlib.NumberTheory.Padics.PadicIntegers
-
-public import PadicModForms.ForMathlib.ContinuousMonoidHom
+public import PadicModForms.ForMathlib.ContinuousMonoidHom -- shake: keep
 public import PadicModForms.Rational.Basic
 import PadicModForms.ForMathlib.PadicUnits
-import Mathlib.Analysis.SpecialFunctions.Bernstein
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.CategoryTheory.Category.Init
-import Mathlib.Data.Nat.Choose.Multinomial
-import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
-import Mathlib.Tactic.NormNum.Parity
 
 /-!
 # p-adic modular forms
@@ -111,9 +104,9 @@ public noncomputable instance : Zero (PAdicModularForms p) :=
     simpa using refl_mem_uniformity hu⟩⟩⟩⟩
 
 @[simp]
-public theorem val_zero : (0 : PAdicModularForms p).1 = 0 := rfl
+public theorem val_zero : (0 : PAdicModularForms p).val = 0 := rfl
 
-public theorem val_eq_zero_iff {f : PAdicModularForms p} : f.1 = 0 ↔ f = 0 :=
+public theorem val_eq_zero_iff {f : PAdicModularForms p} : f.val = 0 ↔ f = 0 :=
   ⟨fun h ↦ Subtype.ext (h.trans val_zero.symm), fun h ↦ h ▸ rfl⟩
 
 end PAdicModularForms

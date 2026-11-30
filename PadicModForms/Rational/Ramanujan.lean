@@ -7,14 +7,13 @@ Authors: Riccardo Brasca
 module
 
 public import PadicModForms.ForMathlib.Theta
-
-import Mathlib.NumberTheory.ModularForms.RamanujanFormula
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
-import PadicModForms.ForMathlib.QExpansionDeriv
 public import PadicModForms.Rational.Eisenstein
-import Mathlib.CategoryTheory.Category.Init
+
+import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
+import Mathlib.NumberTheory.ModularForms.RamanujanFormula
 import PadicModForms.ForMathlib.E2
 import PadicModForms.ForMathlib.QExpansion
+import PadicModForms.ForMathlib.QExpansionDeriv
 import PadicModForms.Rational.E2
 
 /-!

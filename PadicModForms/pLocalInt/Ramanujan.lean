@@ -8,10 +8,6 @@ module
 
 public import PadicModForms.ForMathlib.Theta
 public import PadicModForms.pLocalInt.Eisenstein
-import Mathlib.Analysis.SpecialFunctions.Bernstein
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
-import Mathlib.Tactic.NormNum.Parity
 import PadicModForms.Rational.Ramanujan
 
 /-!

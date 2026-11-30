@@ -9,7 +9,6 @@ module
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 public import PadicModForms.Rational.Eisenstein
 
-import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
 import Mathlib.NumberTheory.ModularForms.QExpansionInjective
 

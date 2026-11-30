@@ -3,7 +3,6 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import PadicModForms.ForMathlib.Bernoulli
 public import PadicModForms.ForMathlib.Choose
 public import PadicModForms.ForMathlib.ContinuousMonoidHom
-public import PadicModForms.ForMathlib.DirectSum
 public import PadicModForms.ForMathlib.E2
 public import PadicModForms.ForMathlib.EInt
 public import PadicModForms.ForMathlib.Finsupp
@@ -19,7 +18,6 @@ public import PadicModForms.ForMathlib.QExpansion
 public import PadicModForms.ForMathlib.QExpansionDeriv
 public import PadicModForms.ForMathlib.RationalRoot
 public import PadicModForms.ForMathlib.SigmaSeries
-public import PadicModForms.ForMathlib.SpecificLimits
 public import PadicModForms.ForMathlib.Theta
 public import PadicModForms.ForMathlib.WeightedHomogeneous
 public import PadicModForms.ModP.ArtinSchreier

@@ -7,10 +7,6 @@ Authors: Riccardo Brasca
 module
 
 public import PadicModForms.PAdic.Basic
-import Mathlib.Analysis.SpecialFunctions.Bernstein
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
-import Mathlib.Tactic.NormNum.Parity
 import PadicModForms.ModP.Weights
 
 /-!
@@ -59,7 +55,7 @@ public theorem exists_natCast_eq_of_map_toZMod_ne_zero (hg : g.map
   have hgne : g ≠ 0 := fun hzero ↦ h0 (by rw [hzero, _root_.map_zero])
   have : (f : ℚ⟦X⟧) ≠ 0 := fun hzero ↦ hgne <| map_injective _ pLocalInt.algebraMap_injective <|
     by simpa [hg] using hzero
-  grind [nonneg_of_mem_rationalModularForms f.2 this]
+  grind [nonneg_of_mem_rationalModularForms f.property this]
 
 /-- **The case `m = 1` of Serre's theorem on congruences, for rational modular forms.** Two
 rational modular forms of weights `k` and `k'` admitting `p`-integral lifts with the same nonzero
@@ -106,8 +102,8 @@ public theorem natCast_eq_of_v_sub_le (hp : 5 ≤ p) (hf : (f : ℚ⟦X⟧) ≠ 
   rw [hmap, v_C_mul hc] at hm
   have key := add_le_add (le_refl (Padic.addValuation ((p : ℚ_[p]) ^ m) : EInt)) h
   rw [← add_assoc, hm, zero_add] at key
-  refine natCast_eq_of_v_eq_zero  ⟨_, (rationalModularForms k).smul_mem ((p : ℚ) ^ m) f.2⟩
-    ⟨_, (rationalModularForms k').smul_mem ((p : ℚ) ^ m) f'.2⟩ hp ?_ ?_
+  refine natCast_eq_of_v_eq_zero ⟨_, (rationalModularForms k).smul_mem ((p : ℚ) ^ m) f.property⟩
+    ⟨_, (rationalModularForms k').smul_mem ((p : ℚ) ^ m) f'.property⟩ hp ?_ ?_
   · simpa [hmap, v_C_mul hc] using hm
   · simp_all [← mul_sub, v_C_mul hc]
 

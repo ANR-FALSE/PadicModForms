@@ -8,13 +8,11 @@ module
 
 public import Mathlib.Algebra.DirectSum.Internal
 public import Mathlib.NumberTheory.ModularForms.LevelOne.Basic
-public import Mathlib.NumberTheory.ModularForms.QExpansion
 
 import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 import Mathlib.NumberTheory.ModularForms.QExpansionInjective
 import PadicModForms.ForMathlib.LinearIndependent
 import Mathlib.Algebra.Module.LinearMap.Rat
-import Mathlib.CategoryTheory.Category.Init
 
 /-!
 # Rational modular forms
@@ -78,7 +76,7 @@ public theorem IsModularForm.add : (f + g).isModularForm k := by
 omit hf hg
 
 @[simp]
-theorem mem_rationalModularForms : f ∈ rationalModularForms k ↔ f.isModularForm k := .rfl
+public theorem mem_rationalModularForms : f ∈ rationalModularForms k ↔ f.isModularForm k := .rfl
 
 end PowerSeries
 
@@ -86,9 +84,10 @@ namespace ModularForm
 
 /-! ### Comparison with complex modular forms -/
 
-public instance {n : ℤ} : Module ℚ (ModularForm 𝒮ℒ n) := restrictScalars ℚ ℂ _
+public instance instModuleRat {n : ℤ} : Module ℚ (ModularForm 𝒮ℒ n) := restrictScalars ℚ ℂ _
 
-public instance : Algebra ℚ (⨁ k, ModularForm 𝒮ℒ k) := Algebra.restrictScalars ℚ ℂ _
+public instance instAlgebraRatDirectSum : Algebra ℚ (⨁ k, ModularForm 𝒮ℒ k) :=
+  Algebra.restrictScalars ℚ ℂ _
 
 variable {n : ℤ} (f g : rationalModularForms n)
 
@@ -147,27 +146,7 @@ public theorem linearIndependent_rationalModularFormToComplex {κ : Type*}
   apply LinearIndependent.of_comp this
   simpa [this, Function.comp_def, lof_eq_of, qExpansion_rationalModularFormToComplex] using hvc
 
-/-- Scalar extension to complex modular forms takes `ℚ`-linearly independent sets to `ℂ`-linearly
-independent ones. This is the hypothesis needed by `Module.Basis.ofCompSemilinear`. -/
-public theorem linearIndepOn_rationalModularFormToComplex (s : Set (rationalModularForms n))
-    (hs : LinearIndepOn ℚ id s) :
-    LinearIndepOn ℂ (rationalModularFormToComplex) s :=
-  linearIndependent_rationalModularFormToComplex _ hs
-
-/-! ### Descent of bases and finite dimensionality -/
-
-/-- Descent of a basis: a `ℂ`-basis of the complex modular forms of weight `n` whose members are
-scalar extensions of rational modular forms yields a `ℚ`-basis of `rationalModularForms n`. -/
-public def basisOfComplexBasis {ι : Type*} (b : ι → rationalModularForms n)
-    (c : Basis ι ℂ (ModularForm 𝒮ℒ n)) (hc : c = rationalModularFormToComplex ∘ b) :
-    Basis ι ℚ (rationalModularForms n) :=
-  .ofCompSemilinear _ linearIndepOn_rationalModularFormToComplex b c hc
-
-@[simp]
-public theorem coe_basisOfComplexBasis {ι : Type*} (b : ι → rationalModularForms n)
-    (c : Basis ι ℂ (ModularForm 𝒮ℒ n)) (hc : c = rationalModularFormToComplex ∘ b) :
-    basisOfComplexBasis b c hc = b :=
-  Basis.coe_ofCompSemilinear ..
+/-! ### Finite dimensionality -/
 
 /-- Rational modular forms of weight `k` have rank over `ℚ` at most the rank over `ℂ` of the
 complex modular forms of the same weight. -/

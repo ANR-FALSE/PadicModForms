@@ -6,10 +6,10 @@ Authors: Riccardo Brasca
 
 module
 
-public import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
+public import PadicModForms.ModP.Hasse
 import Mathlib.RingTheory.KrullDimension.Field
 import Mathlib.RingTheory.KrullDimension.Polynomial
-public import PadicModForms.ModP.Hasse
+import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 import PadicModForms.ForMathlib.WeightedHomogeneous
 import PadicModForms.ModP.Squarefree
 

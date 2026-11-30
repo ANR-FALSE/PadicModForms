@@ -13,7 +13,7 @@ public import Mathlib.Topology.Order.WithTop
 public import Mathlib.Order.Int.ConditionallyCompleteOrder
 public import Mathlib.Data.Int.Interval
 public import Mathlib.Topology.Instances.Discrete
-import Mathlib.Topology.MetricSpace.Bounded
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The extended integers

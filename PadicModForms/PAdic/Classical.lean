@@ -80,7 +80,6 @@ public theorem rationalModularFormToPAdic_injective :
     Function.Injective (rationalModularFormToPAdic p (k := k)) := fun _ _ h ↦
   Subtype.ext (map_injective _ (algebraMap ℚ ℚ_[p]).injective h)
 
-@[simp]
 public theorem rationalModularFormToPAdic_eq_zero_iff {F : rationalModularForms k} :
     rationalModularFormToPAdic p F = 0 ↔ F = 0 :=
   map_eq_zero_iff _ rationalModularFormToPAdic_injective
@@ -101,11 +100,9 @@ public theorem rationalModularFormsToPAdic_of (F : rationalModularForms k) :
     rationalModularFormsToPAdic p (of _ k F) = rationalModularFormToPAdic p F := by
   simp [rationalModularFormsToPAdic, mapAlgHom_apply]
 
-@[simp]
 public theorem rationalModularFormToPAdic_E₄Rat : rationalModularFormToPAdic p E₄Rat = E₄PAdic := by
   simp [E₄PAdic]
 
-@[simp]
 public theorem rationalModularFormToPAdic_E₆Rat : rationalModularFormToPAdic p E₆Rat = E₆PAdic := by
   simp [E₆PAdic]
 
@@ -123,11 +120,11 @@ public def rationalModularFormToPAdicForm (p : ℕ) [Fact p.Prime] (F : rational
 
 @[simp]
 public theorem rationalModularFormToPAdicForm_val (F : rationalModularForms k) :
-    (rationalModularFormToPAdicForm p F).1 = rationalModularFormToPAdic p F := rfl
+    (rationalModularFormToPAdicForm p F).val = rationalModularFormToPAdic p F := rfl
 
 public theorem rationalModularFormToPAdicForm_injective :
     Function.Injective (rationalModularFormToPAdicForm p (k := k)) := fun _ _ h ↦
-  rationalModularFormToPAdic_injective congr(($h).1)
+  rationalModularFormToPAdic_injective congr(($h).val)
 
 public theorem rationalModularFormToPAdicForm_eq_zero_iff {F : rationalModularForms k} :
     rationalModularFormToPAdicForm p F = 0 ↔ F = 0 := by

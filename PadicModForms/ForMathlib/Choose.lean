@@ -9,10 +9,7 @@ module
 public import Mathlib.Algebra.CharZero.Defs
 public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Tactic.NormNum.Abs
-import Mathlib.Tactic.NormNum.DivMod
-import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Basic
 import Mathlib.Tactic.Ring.RingNF
 
 /-!

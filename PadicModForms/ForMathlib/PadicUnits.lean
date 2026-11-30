@@ -7,12 +7,10 @@ Authors: Riccardo Brasca
 module
 
 public import Mathlib.Data.Nat.Totient
-public import Mathlib.NumberTheory.Padics.ProperSpace
 public import Mathlib.NumberTheory.Padics.RingHoms
-public import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.NumberTheory.Padics.ProperSpace
 
 /-!
 # Units of the `p`-adic integers

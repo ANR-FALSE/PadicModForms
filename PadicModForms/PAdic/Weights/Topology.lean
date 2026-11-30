@@ -7,10 +7,9 @@ Authors: Riccardo Brasca
 module
 
 public import Mathlib.Topology.Algebra.Group.CompactOpen
-public import Mathlib.Topology.UniformSpace.UniformConvergence
-public import PadicModForms.ForMathlib.PadicUnits
 public import PadicModForms.PAdic.Defs
-import Mathlib.Topology.UniformSpace.CompactConvergence
+import Mathlib.NumberTheory.Padics.ProperSpace
+import PadicModForms.ForMathlib.PadicUnits
 
 /-!
 # Convergence in `p`-adic weight space

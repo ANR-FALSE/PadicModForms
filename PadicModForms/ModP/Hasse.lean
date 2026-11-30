@@ -14,8 +14,8 @@ import PadicModForms.ModP.Congruences
 # The Hasse invariant as a polynomial in `E₄` and `E₆`
 
 For a prime `p ≥ 5` this file defines `hasseInvPoly`, the weighted homogeneous polynomial of
-weight `p - 1` in `E₄` and `E₆` representing the Hasse invariant `Ẽ_{p-1}`, and proves that it
-evaluates to `1`.
+weight `p - 1` in `E₄` and `E₆` representing the Hasse invariant (the reduction of `E_{p-1}`
+modulo `p`), and proves that it evaluates to `1`.
 
 Over `pLocalInt p` the map `evalE₄E₆Int` is injective, so `E₄` and `E₆` satisfy no relation.
 Modulo `p` the congruence `E_{p-1} ≡ 1` becomes the relation `hasseInvPoly hp = 1`, and
@@ -33,8 +33,8 @@ variable {p : ℕ} [Fact p.Prime]
 
 /-! ### The Hasse invariant -/
 
-/-- The Hasse invariant `Ẽ_{p-1}`, written as a weighted homogeneous polynomial of weight
-`p - 1` in `E₄` and `E₆` with coefficients in `ZMod p`. -/
+/-- The Hasse invariant (the reduction of `E_{p-1}` modulo `p`), written as a weighted homogeneous
+polynomial of weight `p - 1` in `E₄` and `E₆` with coefficients in `ZMod p`. -/
 public def hasseInvPoly (hp : 5 ≤ p) : MvPolynomial (Fin 2) (ZMod p) :=
   (((evalE₄E₆IntAtWeightEquiv hp (p - 1)).symm
       ⟨ModP.E hp, ModP.E_mem_pLocalIntModularForms hp⟩ : MvPolynomial _ _)).map

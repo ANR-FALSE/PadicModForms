@@ -162,7 +162,7 @@ theorem exists_bernoulli_p_add_one (hp5 : 5 ≤ p) :
     rw [show r + 5 = (r + 7) - 2 by lia, choose_symm (by lia)]
   have hc3 : (r + 7).choose (r + 4) = (r + 7).choose 3 := by
     rw [show r + 4 = (r + 7) - 3 by lia, choose_symm (by lia)]
-  have hb5 := bernoulli_eq_zero_of_odd (hp.1.odd_of_ne_two (by lia)) (by lia)
+  have hb5 := bernoulli_eq_zero_of_odd (hp.out.odd_of_ne_two (by lia)) (by lia)
   have hv2 : ((r + 7).choose 2) = (r + 7) * ((r : ℚ) + 6) / 2 := by grind [cast_choose_two]
   have hv3 : (((r + 7).choose 3) : ℚ) = (r + 7) * (r + 6) * (r + 5) / 6 := by
     grind [cast_choose_three]

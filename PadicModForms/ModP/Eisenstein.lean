@@ -7,12 +7,8 @@ Authors: Riccardo Brasca
 module
 
 public import PadicModForms.ForMathlib.Bernoulli -- shake: keep
-public import PadicModForms.ModP.Basic
 public import PadicModForms.pLocalInt.Eisenstein
-import Mathlib.Analysis.SpecialFunctions.Bernstein
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
-import Mathlib.Tactic.NormNum.Parity
+import PadicModForms.ModP.Basic
 
 /-!
 # Eisenstein series modulo `p`
@@ -45,7 +41,7 @@ public theorem E_mem_pLocalIntModularForms (hp : 5 ≤ p) :
     (inv_bernoulli_mem_pLocalInt (by lia) ((Fact.out : p.Prime).even_sub_one (by lia)) dvd_rfl)
 
 /-- The coefficients of `E`. -/
-@[simp]
+@[simp↓ high]
 public theorem coeff_E (hp : 5 ≤ p) (m : ℕ) : (coeff m (E hp) : pLocalInt p) =
     if m = 0 then 1 else -(2 * (p - 1) / bernoulli (p - 1)) * σ (p - 2) m := by
   rw [E, coeff_E_int, Nat.cast_sub (by lia : 1 ≤ p)]
