@@ -88,7 +88,8 @@ header {
     font-size: 1.5rem;
 }
 
-/* Table of contents: the dark sidebar */
+/* Table of contents: the navigation menu of the theme. `toc.js` moves the sections of the
+   current chapter under its entry, so that the table is a single list. */
 #toc {
     background-color: #343131;
     color: #d9d9d9;
@@ -98,58 +99,104 @@ header {
     color: #d9d9d9;
 }
 
-#toc a:hover {
-    color: #fcfcfc;
-    text-decoration: none;
-}
-
 #toc .toc-title h1 {
     color: #fcfcfc;
 }
 
-#toc .split-toc label.toggle-split-toc::before {
-    background-color: #d9d9d9;
+#toc .split-tocs {
+    padding: 0;
+    margin-top: 0;
 }
 
-/* Captions in light blue capitals */
-#toc .split-toc.book > .title {
+#toc .split-toc, #toc .split-toc.book {
+    margin: 0;
+    font-family: var(--verso-text-font-family);
+}
+
+/* The caption, in light blue capitals, without the disclosure triangle */
+#toc .split-toc > .title, #toc .split-toc.book > .title {
+    display: block;
     color: #55a5d9;
+    height: 32px;
+    line-height: 32px;
+    padding: 0 1.618em;
+    margin: 12px 0 0;
+    font-weight: 700;
     text-transform: uppercase;
     font-size: 85%;
-    font-weight: 700;
+    white-space: nowrap;
 }
 
-/* The current chapter in white, its sections on light gray, as in the theme */
+#toc .split-toc label.toggle-split-toc {
+    display: none;
+}
+
+#toc .split-toc > :not(:first-child) {
+    margin-left: 0;
+}
+
+/* Verso displays the table as a block (so that it can collapse); its body is the table box */
+#toc .split-toc table {
+    border: none;
+    padding: 0;
+}
+
+#toc .split-toc table > tbody {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#toc .split-toc td,
+#toc .split-toc tr:has(+ tr.unnumbered) td,
+#toc .split-toc tr.unnumbered:has(+ tr.numbered) td {
+    padding: 0;
+}
+
+/* Entries are not numbered */
+#toc .split-toc td.num {
+    display: none;
+}
+
 #toc .split-toc .current td:not(.num), #toc .split-toc .title .current {
     text-decoration-line: none;
 }
 
-#toc .split-toc.book tr.current td {
-    background: #fcfcfc;
+#toc .split-toc td a {
+    display: block;
+    line-height: 18px;
+    padding: .4045em 1.618em;
+    font-size: 90%;
+    color: #d9d9d9;
+}
+
+#toc .split-toc td a:hover {
+    background-color: #4e4a4a;
+    color: #d9d9d9;
+    text-decoration: none;
+}
+
+/* The current chapter in white, its sections on light gray */
+#toc .split-toc tr.current td a {
     color: #404040;
     font-weight: 700;
+    background: #fcfcfc;
+    border-top: 1px solid #c9c9c9;
+    border-bottom: 1px solid #c9c9c9;
 }
 
-#toc .split-toc.book tr.current a {
-    color: #404040;
-}
-
-#toc .split-toc:not(.book) {
+#toc .split-toc tr.toc-section td {
     background: #e3e3e3;
+}
+
+#toc .split-toc tr.toc-section td a {
     color: #404040;
-    padding: 0.4rem 0.5rem;
+    padding: .4045em 2.427em;
+    border-right: 1px solid #c9c9c9;
 }
 
-#toc .split-toc:not(.book) a {
-    color: #404040;
-}
-
-#toc .split-toc:not(.book) a:hover {
-    color: #000;
-}
-
-#toc .split-toc:not(.book) label.toggle-split-toc::before {
-    background-color: #404040;
+#toc .split-toc tr.toc-section td a:hover {
+    background: #d6d6d6;
 }
 
 /* Inline code: literals in red, references in bold, both boxed */
@@ -179,23 +226,6 @@ main section .hl.lean.block, main section pre {
     line-height: 1.4;
 }
 
-/* Full-width rows in the table of contents */
-#toc .split-tocs {
-    padding-right: 0;
-}
-
-/* Verso displays the table as a block (so that it can collapse); its body is the table box */
-#toc .split-toc table > tbody {
-    display: table;
-    width: 100%;
-    border-collapse: collapse;
-}
-
-#toc .split-toc.book tr.current td {
-    padding-top: 0.25rem;
-    padding-bottom: 0.25rem;
-}
-
 /* Search field: the rounded field of the theme */
 #search-wrapper {
     padding: 0 0.8rem;
@@ -208,10 +238,4 @@ main section .hl.lean.block, main section pre {
     border-radius: 50px;
     padding: 6px 12px;
     font-family: var(--verso-text-font-family);
-}
-
-#toc .split-toc td.num {
-    width: 1%;
-    white-space: nowrap;
-    padding-right: 0.4rem;
 }
