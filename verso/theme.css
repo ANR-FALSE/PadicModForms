@@ -226,10 +226,20 @@ main section .hl.lean.block, main section pre {
     line-height: 1.4;
 }
 
-/* Search field: the rounded field of the theme */
-#search-wrapper {
-    padding: 0 0.8rem;
+/* Search field: the rounded field of the theme, in a blue block at the top of the table of
+   contents (`toc.js` moves it there) */
+#toc .toc-search {
     background-color: #2980b9;
+    padding: .809em;
+    margin-bottom: .809em;
+}
+
+#toc .toc-search #search-wrapper {
+    position: static;
+    display: block;
+    width: auto;
+    padding: 0;
+    background-color: transparent;
 }
 
 #search-wrapper .combobox .cb_edit {
@@ -238,4 +248,15 @@ main section .hl.lean.block, main section pre {
     border-radius: 50px;
     padding: 6px 12px;
     font-family: var(--verso-text-font-family);
+}
+
+#toc .toc-search #search-wrapper .combobox .cb_edit,
+#toc .toc-search #search-wrapper ul[role="listbox"] {
+    width: 100%;
+}
+
+/* Search results keep the colors of the page, not those of the table of contents */
+#toc .toc-search #search-wrapper ul[role="listbox"] a,
+#toc .toc-search #search-wrapper ul[role="listbox"] a:hover {
+    color: #404040;
 }
