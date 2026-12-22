@@ -46,8 +46,9 @@ public theorem natCast_eq_of_evalE₄E₆ModP_eq (hp : 5 ≤ p)
     (hG : IsWeightedHomogeneous E₄E₆Weights G n') (h : evalE₄E₆ModP F = evalE₄E₆ModP G)
     (h0 : evalE₄E₆ModP F ≠ 0) : (n : ZMod (p - 1)) = n' := by
   by_contra hne
-  obtain ⟨H, hH⟩ := Ideal.mem_span_singleton.1 <| (ker_evalE₄E₆ModP hp) ▸
-    (RingHom.mem_ker.2 (by rw [map_sub, h, sub_self]) : F - G ∈ RingHom.ker evalE₄E₆ModP)
+  have hFG : F - G ∈ RingHom.ker evalE₄E₆ModP.toRingHom := by
+    simp [RingHom.mem_ker, h]
+  obtain ⟨H, hH⟩ := Ideal.mem_span_singleton.1 <| (ker_evalE₄E₆ModP hp) ▸ hFG
   -- Comparing the components of degree `n` in the grading modulo `p - 1`.
   have hcomp :=
     congr(weightedHomogeneousComponent (E₄E₆WeightsModPSubOne p) (n : ZMod (p - 1)) $hH)
@@ -58,7 +59,9 @@ public theorem natCast_eq_of_evalE₄E₆ModP_eq (hp : 5 ≤ p)
     at hcomp
   -- The evaluation of `hasseInvPoly hp - 1` vanishes, hence so does that of `F`.
   refine h0 ?_
-  rw [hcomp, map_mul, RingHom.mem_ker.1 (hasseInvPoly_sub_one_mem_ker hp), zero_mul]
+  have hA : evalE₄E₆ModP (hasseInvPoly hp - 1) = 0 := by
+    simpa using hasseInvPoly_sub_one_mem_ker hp
+  rw [hcomp, map_mul, hA, zero_mul]
 
 /-- **The case `m = 1` of Serre's theorem on congruences, for modular forms.** A nonzero mod-`p`
 modular form has a well-defined weight modulo `p - 1`: if the same power series is a mod-`p`

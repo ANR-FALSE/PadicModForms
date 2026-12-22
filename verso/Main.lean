@@ -18,5 +18,5 @@ def main (options : List String) : IO UInt32 := do
   let toc : JsFile := { filename := "toc.js", contents := ⟨js⟩, sourceMap? := none, defer := true }
   manualMain (%doc Doc) (options := options)
     (config := { config with
-      extraCssFiles := ({} : Std.HashSet CssFile).insert theme
-      extraJsFiles := ({} : Std.HashSet JsFile).insert toc })
+      extraCssFiles := .ofArray #[theme]
+      extraJsFiles := .ofArray #[toc] })

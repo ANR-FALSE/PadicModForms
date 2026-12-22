@@ -73,7 +73,7 @@ public theorem isWeightedHomogeneous_hasseInvPoly_pow_mul (hp : 5 ≤ p) {F : Mv
 /-- The Hasse invariant minus one lies in the kernel of `evalE₄E₆ModP`. Swinnerton-Dyer's theorem
 states that it generates that kernel. -/
 public theorem hasseInvPoly_sub_one_mem_ker (hp : 5 ≤ p) :
-    hasseInvPoly hp - 1 ∈ RingHom.ker evalE₄E₆ModP := by
+    hasseInvPoly hp - 1 ∈ RingHom.ker evalE₄E₆ModP.toRingHom := by
   simp [RingHom.mem_ker, evalE₄E₆ModP_hasseInvPoly hp]
 
 /-- Its two terms having weights `p - 1` and `0`, the polynomial `hasseInvPoly hp - 1` is

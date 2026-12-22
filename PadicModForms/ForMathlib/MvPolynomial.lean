@@ -63,14 +63,16 @@ coefficients is not a monomial. -/
 theorem not_exists_eq_monomial_add_monomial {m n : ℕ} {a b : R}
     (hmn : (Finsupp.single (0 : Fin 2) m) ≠ Finsupp.single 1 n) (ha : a ≠ 0) (hb : b ≠ 0) :
     ¬ ∃ d r, monomial (Finsupp.single (0 : Fin 2) m) a + monomial (Finsupp.single 1 n) b =
-      monomial d r := fun h ↦ by
-  set P := monomial (Finsupp.single (0 : Fin 2) m) a + monomial (Finsupp.single 1 n) b
-  obtain ⟨d, r, h⟩ := h
-  have h0 : P.coeff (Finsupp.single 0 m) = a := by simp [P, coeff_monomial, hmn.symm]
-  have h1 : P.coeff (Finsupp.single 1 n) = b := by simp [P, coeff_monomial, hmn]
-  rcases eq_or_ne d (Finsupp.single 0 m) with rfl | H
-  · exact hmn (by simp_all)
-  · simp_all
+      monomial d r := by
+  rintro ⟨d, r, h⟩
+  have h0 : a = if Finsupp.single (0 : Fin 2) m = d then r else 0 := by
+    simpa [coeff_monomial, hmn] using
+      congrArg (fun p : MvPolynomial (Fin 2) R => p.coeff (Finsupp.single 0 m)) h
+  have h1 : b = if Finsupp.single (1 : Fin 2) n = d then r else 0 := by
+    simpa [coeff_monomial, hmn.symm] using
+      congrArg (fun p : MvPolynomial (Fin 2) R => p.coeff (Finsupp.single 1 n)) h
+  rcases eq_or_ne d (Finsupp.single 0 m) with rfl | H <;>
+  grind
 
 /-- Over a field, a binomial in `Fin 2` variables with nonzero coefficients and positive coprime
 exponents is irreducible. -/

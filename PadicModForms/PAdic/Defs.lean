@@ -7,7 +7,7 @@ Authors: Riccardo Brasca
 module
 
 public import Mathlib.NumberTheory.Padics.PadicIntegers
-public import PadicModForms.ForMathlib.ContinuousMonoidHom -- shake: keep
+public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import PadicModForms.Rational.Basic
 import PadicModForms.ForMathlib.PadicUnits
 
